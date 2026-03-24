@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bar Design — Interior Design Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream:    #F5F0E8;
+      --linen:    #EDE6D6;
+      --sand:     #D6C9B0;
+      --warm:     #C4A882;
+      --clay:     #A07850;
+      --earth:    #6B4F32;
+      --charcoal: #2C2418;
+      --white:    #FDFAF5;
+
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'Jost', sans-serif;
+
+      --gap: clamp(40px, 6vw, 96px);
+      --max: 1240px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--charcoal);
+      font-family: var(--sans);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    h1, h2, h3 { font-family: var(--serif); font-weight: 300; line-height: 1.15; }
+    h1 { font-size: clamp(52px, 8vw, 108px); letter-spacing: -0.01em; }
+    h2 { font-size: clamp(36px, 5vw, 64px); }
+    h3 { font-size: clamp(22px, 3vw, 32px); }
+    p { max-width: 62ch; }
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 clamp(24px, 5vw, 80px); }
+    section { padding: var(--gap) 0; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 24px clamp(24px, 5vw, 80px);
+      display: flex; justify-content: space-between; align-items: center;
+      background: transparent;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 var(--sand);
+    }
+    .nav-logo { font-family: var(--serif); font-size: 22px; font-weight: 400; letter-spacing: 0.04em; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 400; color: var(--earth); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--charcoal); }
+
+    /* HERO */
+    #hero {
+      min-height: 100svh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: end;
+      padding-top: 100px; padding-bottom: var(--gap);
+      gap: 40px;
+    }
+    .hero-text { padding-bottom: 20px; }
+    .hero-eyebrow {
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--clay); margin-bottom: 28px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--clay); display: inline-block; }
+    .hero-title { margin-bottom: 32px; }
+    .hero-title em { font-style: italic; color: var(--clay); }
+    .hero-tagline { font-family: var(--serif); font-size: clamp(18px, 2.2vw, 26px); color: var(--earth); font-style: italic; margin-bottom: 20px; max-width: 44ch; }
+    .hero-desc { font-size: 15px; color: var(--earth); max-width: 48ch; margin-bottom: 48px; }
+
+    .btn {
+      display: inline-block; font-family: var(--sans); font-size: 11px;
+      letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500;
+      padding: 16px 36px; border: 1px solid var(--charcoal); color: var(--charcoal);
+      transition: background 0.25s, color 0.25s; cursor: pointer;
+    }
+    .btn:hover { background: var(--charcoal); color: var(--white); }
+    .btn-ghost { background: transparent; border-color: var(--sand); color: var(--earth); margin-left: 16px; }
+    .btn-ghost:hover { background: var(--sand); color: var(--charcoal); }
+
+    .hero-image-wrap { position: relative; height: clamp(400px, 65vh, 700px); overflow: hidden; }
+    .hero-image-wrap::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(160deg, transparent 60%, rgba(107,79,50,0.12) 100%);
+    }
+    .hero-placeholder {
+      width: 100%; height: 100%; background: var(--linen);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 10px; border: 1px dashed var(--sand);
+    }
+    .hero-placeholder span { font-family: var(--serif); font-size: 13px; font-style: italic; color: var(--warm); }
+    .placeholder-icon { width: 40px; height: 40px; opacity: 0.35; }
+
+    /* SERVICES */
+    #services { background: var(--charcoal); color: var(--cream); }
+    .services-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 1px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.08);
+    }
+    .service-card { padding: 48px 40px; background: var(--charcoal); transition: background 0.3s; }
+    .service-card:hover { background: #3a2f20; }
+    .service-num { font-family: var(--serif); font-size: 13px; font-style: italic; color: var(--warm); margin-bottom: 24px; display: block; }
+    .service-card h3 { color: var(--cream); margin-bottom: 16px; font-size: 24px; }
+    .service-card p { font-size: 14px; color: var(--sand); line-height: 1.7; }
+    .services-header { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 64px; }
+    .services-header p { font-size: 15px; color: var(--sand); max-width: 44ch; }
+
+    /* PROJECTS */
+    #projects { padding-bottom: 0; }
+    .projects-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; }
+    .projects-header p { font-size: 14px; color: var(--clay); max-width: 40ch; text-align: right; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .project-card:nth-child(1) { grid-column: span 2; }
+    .project-card:nth-child(4) { grid-column: span 2; }
+
+    .project-card { position: relative; overflow: hidden; cursor: pointer; background: var(--linen); aspect-ratio: 4/3; }
+    .project-card:nth-child(1), .project-card:nth-child(4) { aspect-ratio: 16/9; }
+
+    .project-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s cubic-bezier(0.25,0,0,1); }
+    .project-card:hover .project-img { transform: scale(1.04); }
+
+    .project-placeholder { width: 100%; height: 100%; background: var(--linen); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; transition: background 0.3s; }
+    .project-card:hover .project-placeholder { background: #e5dac8; }
+    .project-placeholder span { font-family: var(--serif); font-size: 12px; font-style: italic; color: var(--warm); }
+
+    .project-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(0deg, rgba(44,36,24,0.82) 0%, transparent 55%);
+      opacity: 0; transition: opacity 0.4s;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 32px;
+    }
+    .project-card:hover .project-overlay { opacity: 1; }
+    .project-overlay h3 { color: var(--white); font-size: 22px; margin-bottom: 6px; }
+    .project-overlay .tag { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--warm); }
+    .project-overlay p { color: rgba(245,240,232,0.8); font-size: 13px; margin-top: 8px; max-width: 50ch; }
+
+    /* INVESTMENT */
+    #investment { background: var(--linen); border-top: 1px solid var(--sand); border-bottom: 1px solid var(--sand); }
+    .invest-inner { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: center; }
+    .invest-text h2 { margin-bottom: 20px; }
+    .invest-text p { font-size: 15px; color: var(--earth); margin-bottom: 32px; }
+    .invest-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .stat { padding: 28px 24px; background: var(--white); border: 1px solid var(--sand); }
+    .stat-num { font-family: var(--serif); font-size: 48px; font-weight: 300; color: var(--clay); line-height: 1; margin-bottom: 8px; }
+    .stat-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--earth); }
+
+    /* ABOUT */
+    #about .about-inner { display: grid; grid-template-columns: 5fr 4fr; gap: var(--gap); align-items: start; }
+    .about-text .label {
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--clay); margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+    }
+    .about-text .label::before { content: ''; width: 24px; height: 1px; background: var(--clay); }
+    .about-text h2 { margin-bottom: 28px; }
+    .about-text h2 em { font-style: italic; color: var(--clay); }
+    .about-text p { font-size: 15px; color: var(--earth); margin-bottom: 20px; }
+    .about-image { position: sticky; top: 120px; }
+    .about-img-frame {
+      width: 100%; aspect-ratio: 3/4; background: var(--linen);
+      border: 1px dashed var(--sand); display: flex; align-items: center;
+      justify-content: center; flex-direction: column; gap: 10px;
+    }
+    .about-img-frame span { font-family: var(--serif); font-size: 13px; font-style: italic; color: var(--warm); }
+
+    /* CONTACT */
+    #contact { background: var(--charcoal); color: var(--cream); }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start; }
+    .contact-text h2 { color: var(--cream); margin-bottom: 20px; }
+    .contact-text p { color: var(--sand); font-size: 15px; max-width: 44ch; margin-bottom: 40px; }
+    .contact-detail { font-size: 13px; color: var(--sand); margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+    .contact-detail strong { color: var(--warm); font-weight: 400; font-family: var(--serif); font-style: italic; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--warm); }
+    .form-group input, .form-group select, .form-group textarea {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+      color: var(--cream); padding: 14px 16px; font-family: var(--sans);
+      font-size: 14px; font-weight: 300; outline: none; transition: border-color 0.2s; width: 100%;
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(214,201,176,0.4); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--warm); }
+    .form-group select { appearance: none; cursor: pointer; }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .btn-submit {
+      display: inline-block; font-family: var(--sans); font-size: 11px;
+      letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500;
+      padding: 18px 40px; background: var(--warm); color: var(--charcoal);
+      border: none; cursor: pointer; transition: background 0.25s; align-self: flex-start;
+    }
+    .btn-submit:hover { background: var(--sand); }
+
+    /* FOOTER */
+    footer { background: var(--charcoal); border-top: 1px solid rgba(255,255,255,0.08); padding: 40px 0; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; }
+    .footer-logo { font-family: var(--serif); font-size: 18px; color: var(--cream); letter-spacing: 0.04em; }
+    .footer-copy { font-size: 12px; color: var(--sand); opacity: 0.5; }
+    .footer-links { display: flex; gap: 28px; }
+    .footer-links a { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sand); opacity: 0.6; transition: opacity 0.2s; }
+    .footer-links a:hover { opacity: 1; }
+
+    /* ANIMATIONS */
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: none; }
+
+    /* MOBILE */
+    @media (max-width: 860px) {
+      #hero { grid-template-columns: 1fr; padding-top: 120px; }
+      .hero-image-wrap { height: 300px; }
+      .services-header, .invest-inner, .contact-inner, #about .about-inner { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+      .project-card:nth-child(1), .project-card:nth-child(4) { grid-column: span 2; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; gap: 20px; text-align: center; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 540px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card:nth-child(1), .project-card:nth-child(4) { grid-column: span 1; aspect-ratio: 4/3; }
+      .invest-stats { grid-template-columns: 1fr 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <span class="nav-logo">Bar Design</span>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container" style="display:contents">
+      <div class="hero-text container" style="padding-right: 0;">
+        <div class="hero-eyebrow">Interior Design Studio</div>
+        <h1 class="hero-title">
+          The smart design,<br>
+          for you and<br>
+          your <em>investments</em>
+        </h1>
+        <p class="hero-tagline">Design that works for you and what you need</p>
+        <p class="hero-desc">
+          Personal homes and real estate investment design — from flips and rentals to long-term value strategies. Every space designed with purpose and ROI in mind.
+        </p>
+        <a href="#projects" class="btn">View Projects</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+      <div class="hero-image-wrap fade-up">
+        <!-- REPLACE: swap the div below with: <img src="your-hero-photo.jpg" alt="Bar Design" class="project-img"> -->
+        <img src="Avenida 1.jpg" alt="Bar Design" class="project-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="services-header fade-up">
+        <h2 style="color:var(--cream)">What<br><em style="font-style:italic;color:var(--warm)">we do</em></h2>
+        <p>From full personal home transformations to strategic investment-property design — every project is tailored to your goals and timeline.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-up">
+          <span class="service-num">01</span>
+          <h3>Personal Home Design</h3>
+          <p>Your home, your story. We create spaces that reflect your lifestyle, taste, and how you truly live — down to the last detail.</p>
+        </div>
+        <div class="service-card fade-up">
+          <span class="service-num">02</span>
+          <h3>Investment & Flip Design</h3>
+          <p>Maximize resale value and buyer appeal. Strategic design choices that look premium and perform financially — perfect for flips and quick turnarounds.</p>
+        </div>
+        <div class="service-card fade-up">
+          <span class="service-num">03</span>
+          <h3>Rental & Airbnb Design</h3>
+          <p>Durable, attractive spaces that photograph beautifully, attract quality tenants, and hold up over time. Designed for rental income, not just aesthetics.</p>
+        </div>
+        <div class="service-card fade-up">
+          <span class="service-num">04</span>
+          <h3>Custom Space Refresh</h3>
+          <p>Got an office or workspace that just needs a lift? A light decor touch — the right accessories, layout tweaks, and styling choices — can elevate any space on a tight budget without a full renovation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="projects-header fade-up">
+        <h2>Selected<br><em style="font-style:italic;color:var(--clay)">work</em></h2>
+        <p>12 projects spanning personal residences, investment properties, and short-term rentals.</p>
+      </div>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- Project 1 — Featured (spans 2 columns) -->
+      <div class="project-card fade-up">
+        <!-- REPLACE: <img src="project1.jpg" alt="Project Name" class="project-img"> -->
+        <img src="Avenida bath1.jpg" alt="Living Room Redesign" class="project-img">
+        <div class="project-overlay">
+          <span class="tag"></span>
+          <h3>1510 Avenida Nueva</3>
+          <p>5,577 sqft, Full remodel,planing and landscape design in Alamo, CA</p>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card fade-up">
+        <!-- REPLACE: <img src="project2.jpg" alt="Project Name" class="project-img"> -->
+        <img src="Avenida 3.jpg" alt="Project Name" class="project-img"><svg width="28" height="28" viewBox="0 0 40 40" fill="none"><rect x="4" y="8" width="32" height="24" rx="2" stroke="#C4A882" stroke-width="1.2"/><circle cx="14" cy="18" r="3" stroke="#C4A882" stroke-width="1.2"/><path d="M4 26l8-6 6 5 6-4 12 11" stroke="#C4A882" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Project 2</span></div>
+        <div class="project-overlay"><span class="tag">Investment Flip</span><h3>Project Name Here</h3><p>Short description.</p></div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-card fade-up">
+        <!-- REPLACE: <img src="project1.jpg" alt="Project Name" class="project-img"> -->
+        <img src="Jeremy.jpg" alt="Living Room Redesign" class="project-img">
+        <div class="project-overlay">
+          <span class="tag"></span>
+          <h3>6594 Jeremie Dr</h3>
+          <p>2,220 sqft, Full remodel,planing and landscape design in San Jose, CA</p>
+        </div>
+      </div>
+
+      <!-- Project 4 — Featured (spans 2 columns) -->
+      <div class="project-card fade-up">
+        <!-- REPLACE: <img src="project1.jpg" alt="Project Name" class="project-img"> -->
+        <img src="3181 waverley St kitchen.jpg" alt="Living Room Redesign" class="project-img">
+        <div class="project-overlay">
+          <span class="tag"></span>
+          <h3>3181 Waverley St</h3>
+          <p>1,514 sqft, Full remodel,planing and landscape design in Palo Alto, CA</p>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="project-card fade-up">
+        <!-- REPLACE: <img src="project1.jpg" alt="Project Name" class="project-img"> -->
+        <img src="3181 waverley St Bedroom.jpg" alt="Living Room Redesign" class="project-img">
+        <div class="project-overlay">
+          <span class="tag"></span>
+          <h3>3181 Waverley St</h3>
+          <p>Master Suite Design</p>
+        </div>
+      </div>
+
+      <!-- Project 6 -->
+      <div class="project-card fade-up">
+        <!-- REPLACE: <img src="project1.jpg" alt="Project Name" class="project-img"> -->
+        <img src="waverly front.png" alt="Living Room Redesign" class="project-img">
+        <div class="project-overlay">
+          <span class="tag"></span>
+          <h3>3181 Waverley St</h3>
+          <p>House Facade and Landscape Design</p>
+        </div>
+      </div>
+
+      <!-- Project 7 -->
+      <div class="project-card fade-up">
+        <!-- REPLACE: <img src="project1.jpg" alt="Project Name" class="project-img"> -->
+        <img src="Kelly front.jpg" alt="Living Room Redesign" class="project-img">
+        <div class="project-overlay">
+          <span class="tag"></span>
+          <h3>1733 Kelly St</h3>
+          <p>2,507 sqft, Full remodel, planing, house exterior & landscape design in San Mateo, CA</p>
+        </div>
+      </div>
+
+      <!-- Project 8 -->
+      <div class="project-card fade-up">
+        <!-- REPLACE: <img src="project1.jpg" alt="Project Name" class="project-img"> -->
+        <img src="Kelly back yard.png" alt="Living Room Redesign" class="project-img">
+        <div class="project-overlay">
+          <span class="tag"></span>
+          <h3>1733 Kelly St</h3>
+          <p>Back Yard Landscape design</p>
+        </div>
+      </div>
+
+      <!-- Project 9 -->
+      <div class="project-card fade-up">
+        <!-- REPLACE: <img src="project1.jpg" alt="Project Name" class="project-img"> -->
+        <img src="969 kennard way kitchen.jpg" alt="Living Room Redesign" class="project-img">
+        <div class="project-overlay">
+          <span class="tag"></span>
+          <h3>969 Kennard Way</h3>
+          <p>2,372 sqft, Full remodel, planing, house exterior & landscape design in Sunnyvale, CA</p>
+        </div>
+      </div>
+
+      <!-- Project 10 -->
+      <div class="project-card fade-up">
+        <!-- REPLACE: <img src="project1.jpg" alt="Project Name" class="project-img"> -->
+        <img src="969 kennard way bath.jpg" alt="Living Room Redesign" class="project-img">
+        <div class="project-overlay">
+          <span class="tag"></span>
+          <h3>969 Kennard Way</h3>
+          <p>Master Bath Design</p>
+        </div>
+      </div>
+
+      <!-- Project 11 -->
+      <div class="project-card fade-up">
+        <!-- REPLACE: <img src="project1.jpg" alt="Project Name" class="project-img"> -->
+        <img src="ironstone2.jpg" alt="Living Room Redesign" class="project-img">
+        <div class="project-overlay">
+          <span class="tag"></span>
+          <h3> 1171 Ironstone Ct</h3>
+          <p>1,712 sqft, Full remodel, planing & design in San Jose, CA</p>
+        </div>
+      </div>
+
+      <!-- Project 12 -->
+      <div class="project-card fade-up">
+        <!-- REPLACE: <img src="project1.jpg" alt="Project Name" class="project-img"> -->
+        <img src="ironstone1.jpg" alt="Living Room Redesign" class="project-img">
+        <div class="project-overlay">
+          <span class="tag"></span>
+          <h3> 1171 Ironstone Ct</h3>
+          <p>1,712 sqft, Full remodel, planing & design in San Jose, CA</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INVESTMENT SECTION -->
+  <section id="investment">
+    <div class="container">
+      <div class="invest-inner">
+        <div class="invest-text fade-up">
+          <div class="label" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--clay);margin-bottom:20px;display:flex;align-items:center;gap:12px;">
+            <span style="width:24px;height:1px;background:var(--clay);display:inline-block"></span>
+            Real Estate Investment Design
+          </div>
+          <h2>Design that<br><em style="font-style:italic;color:var(--clay)">adds value</em></h2>
+          <p>Whether you're planning a flip, building a rental portfolio, or preparing a property to sell in a few years — good design isn't just aesthetic, it's financial strategy. I help you make the right choices for your timeline and goals.</p>
+          <a href="#contact" class="btn" style="margin-top:8px">Let's Talk Strategy</a>
+        </div>
+        <div class="invest-stats fade-up">
+          <div class="stat">
+            <div class="stat-num">Flip</div>
+            <div class="stat-label">Fast ROI · High appeal · Budget-smart</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">Rent</div>
+            <div class="stat-label">Durable · Tenant-friendly · Low maintenance</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">Sell</div>
+            <div class="stat-label">Staging · Market-ready · Max value</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">BnB</div>
+            <div class="stat-label">Photogenic · Memorable · 5-star quality</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-text fade-up">
+          <div class="label">About Bar Design</div>
+          <h2>Design with<br><em>intention</em></h2>
+          <p>
+            Hey, I'm Bar. I did my bachelor's degree in interior design at FIT, New York. I've lived and breathed design in spaces since I was a kid — and I'm lucky to be an adult who makes my passion my living.
+          </p>
+          <p>
+            I've designed over 120 homes, some by personal request and most for real estate investment. Design is beautiful, but a <em style="font-style:italic;color:var(--clay)">practical</em> design is a way of life.
+          </p>
+          <p>
+            Our environment affects us deeply. The spaces we're in make us think, move, and feel. Why not help you feel great within your living or working space?
+          </p>
+          <p>
+            We all know how sunlight, vegetation, warmth, and natural elements help us become more productive, happy, and energized. Just like food affects our body — what we see and touch affects our mind. Whether we buy, rent, or visit, our minds deserve the best.
+          </p>
+        </div>
+        <div class="about-image fade-up">
+          <!-- REPLACE with: <img src="your-photo.jpg" alt="Bar" style="width:100%;height:auto;display:block"> -->
+          <img src="Z7R04298.jpg" alt="Bar" style="width:100%;height:auto;display:block">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="14" r="7" stroke="#C4A882" stroke-width="1.2"/><path d="M6 36c0-7.732 6.268-14 14-14s14 6.268 14 14" stroke="#C4A882" stroke-width="1.2" stroke-linecap="round"/></svg>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-text fade-up">
+          <h2>Let's start<br><em style="font-style:italic;color:var(--warm)">a project</em></h2>
+          <p>Tell me about your space and your goals. Whether it's a home you love or an investment you want to maximize — I'd love to hear about it.</p>
+          <div class="contact-detail"><strong>Email</strong> <a href="bar.zeev2@gmail.com" class="__cf_email__" data-cfemail="e49d8b9196a48189858d88ca878b89">[email&#160;protected]</a></div>
+          <div class="contact-detail"><strong>Phone</strong> +972 53 323 3216</div>
+          <div class="contact-detail"><strong>Instagram</strong> @bzeevbar</div>
+        </div>
+
+        <!-- Contact form — powered by Formspree (free). Replace YOUR_FORM_ID with your Formspree endpoint -->
+        <form class="contact-form fade-up" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="your@email.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="project-type">Project type</label>
+            <select id="project-type" name="project_type">
+              <option value="">Select a project type</option>
+              <option value="personal-home">Personal Home</option>
+              <option value="custom-design">Custom Personal Design</option>
+              <option value="flip">Investment Flip</option>
+              <option value="rental">Rental Property</option>
+              <option value="airbnb">Airbnb / Short-term Rental</option>
+              <option value="sell">Preparing to Sell</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell me about your project</label>
+            <textarea id="message" name="message" placeholder="Location, size, goals, timeline..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-logo">Bar Design</span>
+        <div class="footer-links">
+          <a href="#projects">Projects</a>
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <span class="footer-copy">© 2025 Bar Design. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
